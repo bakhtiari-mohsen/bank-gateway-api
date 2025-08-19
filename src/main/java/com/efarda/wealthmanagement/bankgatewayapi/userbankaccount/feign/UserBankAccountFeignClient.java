@@ -1,19 +1,20 @@
 package com.efarda.wealthmanagement.bankgatewayapi.userbankaccount.feign;
 
+import com.efarda.wealthmanagement.bankgatewayapi.valueobject.ConsentId;
+import com.efarda.wealthmanagement.bankgatewayapi.valueobject.UserBankAccountId;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @FeignClient(name = "userBankAccountFeignClient", url = "${bank-gateway.service.base-url}")
 public interface UserBankAccountFeignClient {
     @GetMapping("/v1/user-bank-account/list")
-    ResponseEntity<List<UserBankAccountDto>> getUserBankAccounts(@RequestHeader("Authorization") String authorization,
-                                                                 @RequestParam(value = "consentId", required = false) String consentId,
-                                                                 @RequestParam("userId") String userId);
+    BankAccountWithTransactionsResponse getUserBankAccounts(@RequestHeader("Authorization") String authorization,
+                                                            @RequestParam(value = "consentId", required = false) ConsentId consentId,
+                                                            @RequestParam("userId") String userId);
 
-    @PatchMapping("/v1/user-bank-account/deactivate/{bankAccountId}")
+    @PatchMapping("/v1/user-bank-account/deactivate/{bankAccountId}/{userId}")
     ResponseEntity<Void> revokeUserBankAccount(@RequestHeader("Authorization") String authorization,
-                                               @PathVariable("bankAccountId") String bankAccountId);
+                                               @PathVariable("bankAccountId") UserBankAccountId userBankAccountId,
+                                               @PathVariable("userId") String userId);
 }

@@ -12,5 +12,5 @@ public class PlatformBankAuthRequest {
     private String platformBankId;
 
     @NotNull
-    private String callbackUrl;
+    private String redirectUrl;
 }

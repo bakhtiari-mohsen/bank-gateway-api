@@ -1,5 +1,7 @@
 package com.efarda.wealthmanagement.bankgatewayapi.transaction.feign;
 
+import com.efarda.wealthmanagement.bankgatewayapi.valueobject.ConsentId;
+import com.efarda.wealthmanagement.bankgatewayapi.valueobject.UserBankAccountId;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
@@ -8,15 +10,14 @@ import java.time.ZonedDateTime;
 
 @Data
 public class TransactionRequest {
-    @Size(max = 100)
-    private String consentId;
+
+    private ConsentId consentId;
 
     @Size(max = 100)
     private String userId;
 
-    @Size(min = 1, max = 100)
     @NotNull
-    private String bankAccountId;
+    private UserBankAccountId bankAccountId;
 
     private String bankAccountNo;
 
