@@ -13,7 +13,7 @@
 
     <groupId>com.efarda.wealthmanagement.bankgateway</groupId>
     <artifactId>bank-gateway-api</artifactId>
-    <version>1.1.6</version>
+    <version>1.1.8</version>
 
     <properties>
         <java.version>21</java.version>
@@ -22,6 +22,7 @@
         <spring-cloud.version>2024.0.0</spring-cloud.version>
         <org.mapstruct.version>1.6.3</org.mapstruct.version>
         <repository.url.release>http://registry.efarda.ir/repository/maven-efarda-local/</repository.url.release>
+        <farda.authapi.version>1.5.5</farda.authapi.version>
     </properties>
     <dependencyManagement>
         <dependencies>
@@ -70,6 +71,13 @@
             <version>3.1.0</version>
             <scope>provided</scope>
         </dependency>
+        <!--    FARDA   -->
+        <dependency>
+            <groupId>com.efarda.wealthmanagement.auth</groupId>
+            <artifactId>auth-api</artifactId>
+            <version>${farda.authapi.version}</version>
+        </dependency>
+        <!--    FARDA   -->
     </dependencies>
 
     <build>
